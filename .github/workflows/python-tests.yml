@@ -1,0 +1,56 @@
+name: Python Test Automation CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  automated-testing:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Create report directories
+        run: mkdir -p reports logs
+
+      - name: Run smoke tests
+        run: python -m pytest -m smoke -v
+
+      - name: Run regression tests with coverage
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest -m regression -v \
+            --cov=src \
+            --cov-branch \
+            --cov-report=term-missing \
+            --cov-report=html:reports/coverage \
+            --cov-report=xml:reports/coverage.xml \
+            --cov-fail-under=100 \
+            --html=reports/test_report.html \
+            --self-contained-html
+
+      - name: Upload test reports and logs
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: python-test-results
+          path: |
+            reports/
+            logs/
+          retention-days: 30

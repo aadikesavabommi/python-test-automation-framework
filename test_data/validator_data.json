@@ -1,0 +1,63 @@
+{
+    "email": [
+        ["user@example.com", true],
+        ["aadi@gmail.com", true],
+        ["user.name@company.co.in", true],
+        ["userexample.com", false],
+        ["user@", false],
+        ["@example.com", false],
+        ["", false],
+        [null, false],
+        [12345, false]
+    ],
+    "password": [
+        ["Test@123", true],
+        ["Strong#456", true],
+        ["Ab@12345", true],
+        ["Ab@1234", false],
+        ["test@123", false],
+        ["TEST@123", false],
+        ["Test@abc", false],
+        ["Test1234", false],
+        ["", false],
+        [null, false]
+    ],
+    "username": [
+        ["aadi_123", true],
+        ["abc", true],
+        ["aaaaaaaaaaaaaaaaaaaa", true],
+        ["ab", false],
+        ["aaaaaaaaaaaaaaaaaaaaa", false],
+        ["aadi@123", false],
+        ["aadi kesava", false],
+        ["", false],
+        [null, false]
+    ],
+    "age": [
+        [17, false],
+        [18, true],
+        [19, true],
+        [30, true],
+        [59, true],
+        [60, true],
+        [61, false],
+        [-1, false],
+        ["25", false],
+        [25.5, false],
+        [null, false],
+        [true, false]
+    ],
+    "phone": [
+        ["9876543210", true],
+        ["8765432109", true],
+        ["7654321098", true],
+        ["6543210987", true],
+        ["1234567890", false],
+        ["987654321", false],
+        ["98765432101", false],
+        ["abcdefghij", false],
+        ["", false],
+        [null, false],
+        [9876543210, false]
+    ]
+}
